@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.pnpm-store/
+.corpus-work/
+data/favorites.json
+data/favorites.json.tmp
+test-results/
+screenshots/
+*.log
+.env
+.env.local
+.DS_Store
+Thumbs.db
