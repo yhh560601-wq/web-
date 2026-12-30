@@ -1,0 +1,44 @@
+{
+  "name": "shijian-poetry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.28.5",
+  "description": "诗笺 —— 一个用 Fastify 与 React 构建的古诗词阅读 Web 应用",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c green,cyan \"pnpm run dev:server\" \"pnpm run dev:web\"",
+    "dev:server": "tsx watch server/src/index.ts",
+    "dev:web": "vite --config web/vite.config.ts",
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.server.json && vite build --config web/vite.config.ts",
+    "start": "node dist/server/src/index.js",
+    "test": "tsx --test tests/api.test.ts",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "e2e": "node tests/e2e.mjs",
+    "build:corpus": "tsx scripts/build-extra-corpus.ts",
+    "launch": "node scripts/launch.mjs"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.10",
+    "lucide-react": "^1.95.0",
+    "react": "^19.2.9",
+    "react-dom": "^19.2.9",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "concurrently": "^10.1.0",
+    "opencc-js": "^1.4.2",
+    "pinyin-pro": "^3.29.5",
+    "playwright-core": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8"
+  }
+}
