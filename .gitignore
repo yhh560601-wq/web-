@@ -2,7 +2,6 @@ node_modules/
 dist/
 .pnpm-store/
 .corpus-work/
-data/favorites.json
 data/favorites.json.tmp
 test-results/
 screenshots/
