@@ -1,4 +1,3 @@
-# web-
 # 诗笺 · 古诗词阅读 Web 应用
 
 > 以诗为笺，寄意千年。
@@ -163,6 +162,8 @@ shiyan/
 │  ├─ api.test.ts                # 9 组后端集成与数据自洽测试
 │  └─ e2e.mjs                    # Playwright 真实浏览器端到端测试
 ├─ docs/                         # README 使用的界面预览
+├─ data/
+│  └─ favorites.json             # 收藏初始文件（{}）；运行时写回此文件
 ├─ scripts/
 │  ├─ clean.mjs
 │  └─ build-extra-corpus.ts       # 扩展诗库生成器（opencc-js 繁转简、pinyin-pro、去重、初分主题）
@@ -227,10 +228,10 @@ curl -X PUT -H "X-Device-Id: browser-demo-0001" \
 ## 数据持久化与部署提示
 
 - 收藏按浏览器设备 ID 隔离：首次访问时由前端在 `localStorage` 生成 UUID，并放在 `X-Device-Id` 请求头发送。它不是账号或强身份认证，请把它当作「本浏览器专属的私人诗笺」，不要用于多用户敏感数据。
-- 服务端把收藏写入 `FAVORITES_FILE`（默认 `data/favorites.json`）。写操作先写临时文件再原子重命名，并用 Promise 队列串行化。
+- 服务端把收藏写入 `FAVORITES_FILE`（默认 `data/favorites.json`）。仓库随附内容为 `{}` 的初始文件；写操作先写临时文件再原子重命名，并用 Promise 队列串行化。
 - 单进程 + 单 JSON 文件适合个人 / 小范围使用。若要公开部署或水平扩展，建议替换为数据库与正式的用户认证，并加上限流、HTTPS 与备份。
 - 设置 `HOST=0.0.0.0` 可让局域网访问；请只在可信网络中这样做。
-- `data/favorites.json`、`dist/`、`node_modules/`、测试产物均已加入 `.gitignore`。
+- `data/favorites.json.tmp`、`dist/`、`node_modules/`、测试产物均已加入 `.gitignore`；`data/favorites.json` 作为空初始文件保留在仓库中。
 
 ## 设计说明
 
