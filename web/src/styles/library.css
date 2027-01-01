@@ -1,0 +1,630 @@
+/* ── 诗库工具栏 ─────────────────────────────────── */
+.library-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding: 21px 23px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+}
+
+.library-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.library-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface-raised);
+  color: var(--muted);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.library-search:focus-within {
+  border-color: var(--ink-soft);
+  box-shadow: 0 0 0 4px rgba(49, 87, 77, 0.07);
+}
+
+:root[data-theme="dark"] .library-search:focus-within {
+  box-shadow: 0 0 0 4px rgba(238, 231, 216, 0.055);
+}
+
+.library-search > svg {
+  flex: none;
+}
+
+.library-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.015em;
+}
+
+.library-search input::placeholder {
+  color: var(--faint);
+}
+
+.library-search-clear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--muted);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.library-search-clear:hover {
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+.library-search-btn {
+  flex: none;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 14px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.filter-row + .filter-row {
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.filter-label {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 5px;
+  width: 56px;
+  padding-top: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+}
+
+.filter-label svg {
+  flex: none;
+  opacity: 0.7;
+}
+
+.filter-chips {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.filter-chip:hover {
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+.filter-chip.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.chip-count {
+  color: inherit;
+  font-family: var(--font-latin);
+  font-size: 10px;
+  line-height: 1;
+  opacity: 0.55;
+}
+
+.library-toolbar .sk-pill {
+  flex: none;
+}
+
+/* ── 诗人名录的搜索栏 ───────────────────────────── */
+.poets-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 22px;
+  padding: 17px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.poets-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.poets-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface-raised);
+  color: var(--muted);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.poets-search:focus-within {
+  border-color: var(--ink-soft);
+  box-shadow: 0 0 0 4px rgba(49, 87, 77, 0.07);
+}
+
+:root[data-theme="dark"] .poets-search:focus-within {
+  box-shadow: 0 0 0 4px rgba(238, 231, 216, 0.055);
+}
+
+.poets-search > svg {
+  flex: none;
+}
+
+.poets-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.poets-search input::placeholder {
+  color: var(--faint);
+}
+
+.poets-search-btn {
+  flex: none;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 14px;
+}
+
+.poets-toolbar-count {
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+
+.library-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  min-height: 36px;
+  margin: 0 2px 19px;
+}
+
+.library-result {
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.8;
+  letter-spacing: 0.015em;
+}
+
+.library-result strong {
+  color: var(--ink);
+  font-family: var(--font-latin);
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.library-result em {
+  color: var(--cinnabar);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.active-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.active-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 27px;
+  padding: 0 5px 0 11px;
+  border-radius: 999px;
+  background: var(--cinnabar-soft);
+  color: var(--cinnabar);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.active-filter button {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  color: inherit;
+  transition: background-color 0.18s ease;
+}
+
+.active-filter button:hover {
+  background: rgba(176, 71, 47, 0.16);
+}
+
+.clear-all {
+  padding: 4px 2px;
+  color: var(--muted);
+  font-size: 11.5px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.clear-all:hover {
+  color: var(--cinnabar);
+}
+
+.load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  margin-top: 36px;
+}
+
+.load-more-info {
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+}
+
+.load-more-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.load-more-end::before,
+.load-more-end::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.load-more .inline-error {
+  margin: 4px 0 0;
+}
+
+/* ── 我的诗笺 ───────────────────────────────────── */
+.favorites-hero {
+  align-items: center;
+}
+
+.favorites-hero-card {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 160px;
+  height: 142px;
+  margin-right: clamp(8px, 6vw, 90px);
+}
+
+.favorites-paper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 94px;
+  height: 120px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
+  transform-origin: center bottom;
+}
+
+.favorites-paper-back {
+  background: var(--paper-deep);
+  transform: translate(-67%, -51%) rotate(-11deg);
+}
+
+.favorites-paper-mid {
+  background: var(--surface);
+  transform: translate(-35%, -49%) rotate(8deg);
+}
+
+.favorites-paper-front {
+  border-top: 3px solid var(--cinnabar);
+  color: var(--cinnabar);
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  transform: translate(-52%, -48%) rotate(-2deg);
+}
+
+.favorites-paper-front svg {
+  opacity: 0.85;
+}
+
+.favorites-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 21px;
+  padding: 0 2px;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.favorites-summary p {
+  color: var(--ink-soft);
+}
+
+.favorites-summary strong {
+  color: var(--ink);
+  font-family: var(--font-latin);
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.empty-favorites {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(22px, 5vw, 66px);
+  padding: clamp(26px, 4vw, 54px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 12% 100%, rgba(49, 87, 77, 0.1), transparent 42%),
+    var(--surface);
+}
+
+.empty-favorites-art {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 314px;
+  aspect-ratio: 1 / 0.88;
+}
+
+.empty-favorites-art::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  background: var(--jade-soft);
+  opacity: 0.75;
+  transform: translate(-50%, -50%);
+}
+
+.empty-paper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55%;
+  height: 82%;
+  border-radius: 9px;
+  transform-origin: center bottom;
+}
+
+.empty-paper-back {
+  border: 1px solid var(--line-strong);
+  background: var(--paper-deep);
+  transform: translate(-66%, -52%) rotate(-8deg);
+  box-shadow: var(--shadow-sm);
+}
+
+.empty-paper-front {
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--cinnabar);
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 27px,
+      rgba(36, 49, 39, 0.055) 27px,
+      rgba(36, 49, 39, 0.055) 28px
+    ),
+    var(--surface-raised);
+  transform: translate(-42%, -48%) rotate(3deg);
+  box-shadow: var(--shadow-md);
+}
+
+.empty-glyph {
+  writing-mode: vertical-rl;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4vw, 52px);
+  line-height: 1.1;
+  letter-spacing: 0.16em;
+}
+
+.empty-seal {
+  align-self: flex-end;
+  margin-right: 14px;
+  padding: 4px 5px;
+  border-radius: 4px;
+  background: var(--cinnabar);
+  color: #fff4e6;
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+.empty-favorites-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.empty-favorites-copy h2 {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(25px, 2.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.025em;
+}
+
+.empty-favorites-copy > p:not(.section-eyebrow) {
+  max-width: 29em;
+  margin-top: 13px;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.015em;
+}
+
+.empty-favorites-copy .btn {
+  margin-top: 25px;
+}
+
+/* ── 404 ────────────────────────────────────────── */
+.not-found-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 62vh;
+}
+
+.not-found-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 640px;
+  text-align: center;
+}
+
+.not-found-glyph {
+  margin-bottom: 16px;
+  color: var(--cinnabar);
+  font-family: var(--font-display);
+  font-size: clamp(92px, 11vw, 132px);
+  line-height: 1;
+  opacity: 0.86;
+}
+
+.not-found-inner .section-eyebrow {
+  margin-bottom: 15px;
+}
+
+.not-found-inner h1 {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: 0.025em;
+  text-wrap: balance;
+}
+
+.not-found-desc {
+  max-width: 32em;
+  margin-top: 14px;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
