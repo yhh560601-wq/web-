@@ -1,0 +1,865 @@
+.modal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 20, 16, 0.58);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: backdropIn 0.24s ease both;
+}
+
+.modal-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+  animation: modalIn 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface-raised) 84%, transparent);
+  color: var(--muted);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.modal-close:hover {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.dialog-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  padding: 34px;
+  text-align: center;
+}
+
+.dialog-state--loading {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dialog-state-glyph {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--cinnabar-soft);
+  color: var(--cinnabar);
+  font-family: var(--font-display);
+  font-size: 43px;
+  line-height: 1;
+  animation: breath 1.8s ease-in-out infinite;
+}
+
+.dialog-state-title {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.dialog-state-spinner {
+  color: var(--muted);
+}
+
+/* ── 诗篇细读 ───────────────────────────────────── */
+.poem-modal {
+  max-width: 1060px;
+  height: min(886px, calc(100dvh - 44px));
+}
+
+.poem-modal--state {
+  max-width: 680px;
+  height: min(570px, calc(100dvh - 44px));
+}
+
+.poem-modal--state .state-panel {
+  width: min(100%, 480px);
+  border-style: solid;
+  background: var(--surface);
+}
+
+.poem-modal-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.poem-modal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
+  min-height: 100%;
+}
+
+.poem-reading {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 44px 42px 48px;
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--surface-raised) 0%, var(--surface) 72%);
+  text-align: center;
+}
+
+.poem-watermark {
+  position: absolute;
+  right: -20px;
+  bottom: -80px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 320px;
+  line-height: 1;
+  opacity: 0.04;
+  pointer-events: none;
+  user-select: none;
+}
+
+.poem-meta-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+}
+
+.poem-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--cinnabar-soft);
+  color: var(--cinnabar);
+  letter-spacing: 0.08em;
+}
+
+.poem-meta-raw {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+
+.poem-reading-title {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  margin-top: 16px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.poem-reading-author {
+  position: relative;
+  z-index: 1;
+  margin-top: 7px;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+}
+
+.poem-author-link {
+  padding: 2px 5px;
+  border-bottom: 1px solid transparent;
+  font-family: inherit;
+  letter-spacing: inherit;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.poem-author-link:hover {
+  border-color: var(--cinnabar);
+  color: var(--cinnabar);
+}
+
+.poem-reading-ornament {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 164px;
+  margin: 20px auto 4px;
+  color: var(--gold);
+}
+
+.poem-reading-ornament span {
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.poem-reading-ornament i {
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.poem-preface {
+  position: relative;
+  z-index: 1;
+  max-width: 28em;
+  margin-top: 12px;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  line-height: 1.95;
+  letter-spacing: 0.015em;
+  text-wrap: balance;
+}
+
+.poem-lines {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  margin: 21px auto 20px;
+}
+
+.poem-line {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.65vw, 22px);
+  font-weight: 500;
+  line-height: 2.05;
+  letter-spacing: 0.035em;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.poem-source {
+  position: relative;
+  z-index: 1;
+  margin-top: -7px;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+}
+
+.poem-reading-tags {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 22px;
+  padding: 0 18px;
+}
+
+.poem-tag-link {
+  display: inline-flex;
+  align-items: center;
+  height: 27px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.poem-tag-link:hover {
+  background: var(--cinnabar-soft);
+  color: var(--cinnabar);
+}
+
+.poem-reading-seal {
+  position: absolute;
+  right: 25px;
+  bottom: 25px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px 5px;
+  border-radius: 4px;
+  background: var(--cinnabar);
+  color: #fff4e6;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.05;
+  box-shadow: inset 0 0 0 1px rgba(255, 244, 230, 0.34);
+}
+
+.poem-notes {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 66px clamp(26px, 3.1vw, 42px) 34px;
+  background: var(--surface-raised);
+}
+
+.notes-tablist {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.notes-tab {
+  position: relative;
+  padding: 9px 14px 13px;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  transition: color 0.2s ease;
+}
+
+.notes-tab:hover {
+  color: var(--ink);
+}
+
+.notes-tab[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.notes-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  right: 11px;
+  bottom: -1px;
+  left: 11px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cinnabar);
+}
+
+.notes-panel {
+  flex: 1;
+  min-height: 208px;
+  border-radius: 8px;
+}
+
+.prose-block p {
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 2.08;
+  letter-spacing: 0.02em;
+  text-align: justify;
+  text-justify: inter-character;
+}
+
+.prose-block p + p {
+  margin-top: 13px;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.notes-raw-note {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+  min-height: 208px;
+  padding: 4px 2px 14px;
+}
+
+.notes-raw-eyebrow {
+  color: var(--cinnabar);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+}
+
+.notes-raw-note > p:not(.notes-raw-eyebrow):not(.notes-raw-hint) {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 2.1;
+  letter-spacing: 0.02em;
+}
+
+.notes-raw-hint {
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.015em;
+}
+
+.note-item {
+  display: grid;
+  grid-template-columns: 4.9em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 11px;
+}
+
+.note-item dt {
+  position: relative;
+  padding-left: 12px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+}
+
+.note-item dt::before {
+  content: "";
+  position: absolute;
+  top: 0.82em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  background: var(--cinnabar);
+  opacity: 0.75;
+  transform: rotate(45deg);
+}
+
+.note-item dd {
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.96;
+  letter-spacing: 0.01em;
+}
+
+.notes-famous {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 24px;
+  color: var(--muted);
+}
+
+.notes-famous svg {
+  flex: none;
+  margin-top: 5px;
+  color: var(--cinnabar);
+  opacity: 0.8;
+}
+
+.notes-famous blockquote {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(19px, 1.9vw, 24px);
+  line-height: 1.7;
+  letter-spacing: 0.025em;
+  text-wrap: balance;
+}
+
+.poem-reading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 21px;
+  padding-top: 21px;
+  border-top: 1px solid var(--line);
+}
+
+.poem-reading-actions .btn {
+  flex: 1 1 auto;
+  height: 44px;
+  padding: 0 16px;
+  font-size: 12.5px;
+}
+
+.poem-more-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  margin-top: 15px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.poem-more-link:hover {
+  border-color: var(--cinnabar);
+  color: var(--cinnabar);
+}
+
+/* ── 诗人小传 ───────────────────────────────────── */
+.poet-modal {
+  max-width: 910px;
+  height: min(790px, calc(100dvh - 44px));
+}
+
+.poet-modal--state {
+  max-width: 680px;
+  height: min(570px, calc(100dvh - 44px));
+}
+
+.poet-modal--state .state-panel {
+  width: min(100%, 480px);
+  border-style: solid;
+  background: var(--surface);
+}
+
+.poet-dialog {
+  display: grid;
+  grid-template-columns: 292px minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.poet-profile {
+  --tone-bg: #264a3e;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 40px 29px 31px;
+  overflow: hidden;
+  background: var(--tone-bg);
+  color: var(--tone-ink);
+  isolation: isolate;
+}
+
+.poet-profile[data-tone="0"] {
+  --tone-bg: #264a3e;
+}
+
+.poet-profile[data-tone="1"] {
+  --tone-bg: #764435;
+}
+
+.poet-profile[data-tone="2"] {
+  --tone-bg: #3a4b5b;
+}
+
+.poet-profile[data-tone="3"] {
+  --tone-bg: #655435;
+}
+
+.poet-profile[data-tone="4"] {
+  --tone-bg: #4b3a4b;
+}
+
+.poet-profile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.18), transparent 42%),
+    linear-gradient(180deg, transparent 52%, rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+}
+
+.poet-profile-watermark {
+  position: absolute;
+  top: 54px;
+  right: -28px;
+  z-index: -1;
+  color: rgba(255, 255, 255, 0.055);
+  font-family: var(--font-display);
+  font-size: 250px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.poet-profile-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 34px;
+  color: var(--tone-ink);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.28em;
+  opacity: 0.66;
+}
+
+.poet-profile-eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+}
+
+.poet-profile-monogram {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  margin-bottom: 21px;
+  border: 1px solid rgba(243, 235, 218, 0.45);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.085);
+  color: var(--tone-ink);
+  font-family: var(--font-display);
+  font-size: 50px;
+  line-height: 1;
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.03);
+}
+
+.poet-profile-name {
+  color: var(--tone-ink);
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: 0.03em;
+}
+
+.poet-profile-meta {
+  margin-top: 8px;
+  color: var(--tone-ink);
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  line-height: 1.7;
+  letter-spacing: 0.09em;
+  opacity: 0.72;
+}
+
+.poet-profile-quote {
+  margin-top: auto;
+  padding-top: 32px;
+  color: var(--tone-ink);
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.76;
+  letter-spacing: 0.025em;
+}
+
+.poet-profile-count {
+  width: 100%;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(243, 235, 218, 0.19);
+  color: var(--tone-ink);
+  font-size: 10.5px;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  opacity: 0.62;
+}
+
+.poet-works {
+  min-width: 0;
+  padding: 57px clamp(26px, 3.5vw, 43px) 32px;
+  overflow-y: auto;
+  background: var(--surface-raised);
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.poet-works-eyebrow {
+  margin-bottom: 11px;
+  color: var(--cinnabar);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+}
+
+.poet-works-title {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(23px, 2.2vw, 30px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.025em;
+}
+
+.poet-bio-text {
+  margin-top: 15px;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 2.05;
+  letter-spacing: 0.015em;
+  text-align: justify;
+}
+
+.poet-works-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 27px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+}
+
+.poet-works-head h4 {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+
+.poet-works-head span {
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+
+.poet-poem-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.poet-poem-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 5px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: left;
+  transition:
+    padding 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.poet-poem-item:hover {
+  padding-right: 11px;
+  padding-left: 11px;
+  background: var(--surface-muted);
+}
+
+.poet-poem-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.poet-poem-title {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.025em;
+}
+
+.poet-poem-line {
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  line-height: 1.65;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.poet-poem-item > svg {
+  flex: none;
+  color: var(--faint);
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.poet-poem-item:hover > svg {
+  color: var(--cinnabar);
+  transform: translate(2px, -2px);
+}
+
+.poet-no-poems {
+  padding: 22px 0;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 13px;
+}
+
+.poet-all-link {
+  margin-top: 22px;
+  height: 42px;
+  padding: 0 18px;
+  font-size: 12.5px;
+}
